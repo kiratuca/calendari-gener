@@ -187,7 +187,12 @@ canvas#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-
 
 .hhud{display:flex;justify-content:space-between;font-size:26px;font-weight:700;color:#8a2f25;margin:4px 0}
 .harena{position:relative;height:300px;border:2.5px solid var(--ink);border-radius:8px;background:#fbf0d8;overflow:hidden;display:grid;place-items:center}
-.hh{position:absolute;top:-50px;width:46px;height:46px;padding:0;border:none;background:none;animation:hfall linear forwards;touch-action:manipulation}
+.hban{font-size:26px;text-align:center;margin:2px 0 6px;min-height:30px}
+.hban.pop{animation:hpop .5s}
+@keyframes hpop{0%{transform:scale(1.5)}100%{transform:scale(1)}}
+.harena.bad{animation:hbad .35s}
+@keyframes hbad{0%,100%{background:#fbf0d8}40%{background:#f2b3a6}}
+.hh{position:absolute;top:-50px;width:40px;height:40px;padding:0;border:none;background:none;animation:hfall linear forwards;touch-action:manipulation}
 .hh svg{width:100%;height:100%}
 @keyframes hfall{to{transform:translateY(390px)}}
 .cwclue{font-size:22px;line-height:1.05;margin:10px 0 4px}
@@ -308,7 +313,7 @@ const DAYS={   // clau = número del dia de gener (3 a 31)
   6:{type:'photo',caption:"Avui ja no hi ha polvorons però espero que pensis que lo de la foto és més bo que els polvorons d'ahir",src:null},
   7:{type:'audio',title:"També et puc enviar notetes de veu",caption:"Per si ja t'havies oblidat de la meva veu.",dur:"0:00",src:null},
   8:{type:'text',title:"Una noteta amagada",paras:["Com que ja tenim la casa plena de notetes d'altres viatges, tenia la sensació que no identificaries les noves, així que les he hagut de posar en llocs més amagats.","Avui mira al fons del calaix dels coberts, darrere de les culleretes del iogurt."]},
-  9:{type:'hearts',title:"Atrapa els cors",intro:"Toca tots els cors que puguis en 20 segons. N'has d'atrapar 15.",goal:15,done:"Ueee, ho has aconseguiit! Doncs tots aquests cors són petonets que t'envio"},
+  9:{type:'hearts',title:"Atrapa els cors",intro:"Toca només els cors del color que et demanem (canvia durant el joc). Si toques un altre color, perds 2 punts. N'has d'atrapar 15 en 24 segons.",goal:15,done:"Ueee, ho has aconseguiit! Doncs tots aquests cors són petonets que t'envio"},
   10:{type:'photo',caption:"(aquí anirà el peu de la foto)",src:null},
   11:{type:'cross',title:"Mots encreuats",intro:"Escriu cada resposta. Les caselles grogues formen una paraula.",rows:[{q:"L'Uli és un...",a:'GAT',k:0},{q:"El que et vull donar quan torni",a:'PETO',k:1},{q:"Quan s'encenen les finestres de la casa",a:'NIT',k:0},{q:"El que et dic cada dia: T'...",a:'ESTIMO',k:0},{q:"Una flor amb punxes",a:'ROSA',k:0}],key:'GENER',done:"(aquí anirà el teu missatge)"},
   12:{type:'audio',title:"Nota de veu",caption:"(aquí anirà el text de la nota)",dur:"0:00",src:null},
@@ -1076,7 +1081,7 @@ const QUIZ={
   mid:{8:"Ja gairebé hi ets, no et rendeixis ara!"},
   q:[
    {q:"Quin és el meu menjar preferit?",o:["Xocolata","Sushi","Sèpia amb mandonguilles","Pasta"],ok:"Ho sabia. Aquesta era fàcil.",ko:"Ui. Pensa en una cosa dolça i marró."},
-   {q:"Si fos un animal, quin seria?",o:["Lleó","Llúdriga","Ós mandrós","Mussol"],ok:"Rugeixo fort i mano a casa.",ko:"No exactament. Però m'agrada la il·lusió."},
+   {q:"Si fos un animal, quin seria?",o:["Lleó","Llúdriga","Ós mandrós","Mussol"],ok:"Aquest era extremadament fàcil.",ko:"No exactament. Però m'agrada la il·lusió."},
    {q:"Si em toqués la loteria, la primera cosa que faria seria...",o:["Donar la volta al món","Deixar la feina","Muntar-me un taller propi","Fer un sopar per a tots els amics"],ok:"Maleta feta des d'ara mateix.",ko:"Gairebé, però el que vull és veure món."},
    {q:"Quin superpoder triaria?",o:["Teletransportar-me","Volar","Parar el temps","Ser invisible"],ok:"Així no hi hauria distància que ens separés.",ko:"No. Jo vull arribar-hi a l'instant."},
    {q:"Què és el que més em costa de llençar?",o:["Roba","Papers i llibretes","Bosses i caixes «per si de cas»","Coses de records i viatges","Totes les anteriors"],last:true,ok:"Sí, soc així. Mai se sap quan ho puc necessitar.",ko:"També, però la resposta correcta és totes."},
@@ -1283,25 +1288,37 @@ function dfTap(el,e){
 /* ===== MÉS MINIJOCS ===== */
 const nrm=t=>t.normalize('NFD').replace(/[̀-ͯ]/g,'').toUpperCase();
 /* cors */
+const HCOL=[['vermells','#d9483a'],['blaus','#3f7ab5'],['verds','#3f9a5c'],['grocs','#f2c040'],['lila','#8a5fb0']];
+const heartSVG=c=>`<svg viewBox="0 0 40 40"><path d="M20 34C6 24 6 12 13 10C17 9 19 12 20 14C21 12 23 9 27 10C34 12 34 24 20 34Z" fill="${c}" stroke="#3a2420" stroke-width="1.8" stroke-linejoin="round"/></svg>`;
 let HR=null;
-function heartsHTML(d){HR={score:0,left:20,run:false,id:0,sp:null,tk:null};return `<article class="paper lined game"><span class="tape"></span><h2>${esc(d.title)}</h2><p class="sub">${esc(d.intro)}</p><div class="hhud"><span id="hsc">0/${d.goal}</span><span id="htm">20 s</span></div><div class="harena" id="harena"><button class="btn" data-hstart>Comença</button></div><div class="mmsg" id="hmsg"></div></article>`;}
+function heartsHTML(d){HR={score:0,left:24,run:false,target:0,sp:null,tk:null};return `<article class="paper lined game"><span class="tape"></span><h2>${esc(d.title)}</h2><p class="sub">${esc(d.intro)}</p><div class="hhud"><span id="hsc">0/${d.goal}</span><span id="htm">24 s</span></div><div class="hban" id="hban">&nbsp;</div><div class="harena" id="harena"><button class="btn" data-hstart>Comença</button></div><div class="mmsg" id="hmsg"></div></article>`;}
+function heartsBanner(){const b=$('hban');if(!b)return;const c=HCOL[HR.target];b.innerHTML=`Només els cors <b style="color:${c[1]};-webkit-text-stroke:.7px #3a2420">${c[0]}</b>`;b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');}
 function heartsEnd(win){
-  const d=DAYS[dn(roomOrigin.n)];clearInterval(HR.sp);clearInterval(HR.tk);HR.run=false;
+  const d=DAYS[dn(roomOrigin.n)];clearTimeout(HR.sp);clearInterval(HR.tk);HR.run=false;
   const ar=$('harena');if(!ar)return;ar.innerHTML='<button class="btn" data-hstart>Torna-ho a provar</button>';
-  $('hmsg').textContent=win?d.done:('Has atrapat '+HR.score+'. Gairebé! Torna-ho a provar.');
+  $('hmsg').textContent=win?d.done:('Has fet '+HR.score+' punts. Gairebé! Torna-ho a provar.');
 }
 function heartsStart(){
   const d=DAYS[dn(roomOrigin.n)],ar=$('harena');ar.innerHTML='';$('hmsg').textContent='';
-  clearInterval(HR.sp);clearInterval(HR.tk);
-  HR.score=0;HR.left=20;HR.run=true;$('hsc').textContent='0/'+d.goal;$('htm').textContent='20 s';
-  HR.sp=setInterval(()=>{
-    if(!$('harena')){clearInterval(HR.sp);clearInterval(HR.tk);return;}
-    const h=document.createElement('button');h.className='hh';h.dataset.heart='1';h.innerHTML=MEMART.heart;
-    h.style.left=(2+Math.random()*80)+'%';h.style.animationDuration=(2.4+Math.random()*1.6)+'s';
-    h.addEventListener('animationend',()=>h.remove());ar.appendChild(h);},480);
+  clearTimeout(HR.sp);clearInterval(HR.tk);
+  HR.score=0;HR.left=24;HR.run=true;HR.target=Math.floor(Math.random()*HCOL.length);const t0=Date.now();
+  $('hsc').textContent='0/'+d.goal;$('htm').textContent='24 s';heartsBanner();
+  const spawn=()=>{
+    if(!$('harena')||!HR.run)return;
+    const el=(Date.now()-t0)/1000;
+    const h=document.createElement('button');h.className='hh';
+    const ci=Math.random()<.4?HR.target:Math.floor(Math.random()*HCOL.length);
+    h.dataset.heart='1';h.dataset.hc=ci;h.innerHTML=heartSVG(HCOL[ci][1]);
+    h.style.left=(2+Math.random()*82)+'%';h.style.animationDuration=Math.max(1.5,2.5-el*.04+Math.random()*.9)+'s';
+    h.addEventListener('animationend',()=>h.remove());ar.appendChild(h);
+    HR.sp=setTimeout(spawn,Math.max(260,430-el*7));
+  };
+  spawn();
   HR.tk=setInterval(()=>{
-    if(!$('harena')){clearInterval(HR.sp);clearInterval(HR.tk);return;}
-    HR.left--;$('htm').textContent=HR.left+' s';if(HR.left<=0)heartsEnd(HR.score>=d.goal);},1000);
+    if(!$('harena')){clearTimeout(HR.sp);clearInterval(HR.tk);return;}
+    HR.left--;$('htm').textContent=HR.left+' s';
+    if(HR.left===16||HR.left===8){let n;do{n=Math.floor(Math.random()*HCOL.length);}while(n===HR.target);HR.target=n;heartsBanner();}
+    if(HR.left<=0)heartsEnd(HR.score>=d.goal);},1000);
 }
 /* mots encreuats */
 function cwHTML(d){
@@ -1405,17 +1422,22 @@ function orTap(b){
 /* simon (per a oida absoluta) */
 let SI=null;
 const SINOTES=['Do','Do#','Re','Re#','Mi','Fa','Fa#','Sol','Sol#','La','La#','Si'];
-const siFreq=i=>261.63*Math.pow(2,i/12);
+const siFreq=i=>523.25*Math.pow(2,i/12);
 function siHTML(d){
   SI={seq:[],pos:0,busy:true,ctx:null,id:0};
   const pads=SINOTES.map((n,i)=>`<button class="sik${n.includes('#')?' bk':''}" data-sip="${i}">${n}</button>`).join('');
   return `<article class="paper lined game"><span class="tape"></span><h2>${esc(d.title)}</h2><p class="sub">${esc(d.intro)}</p><div class="hhud"><span id="sis">Melodia: 0 notes</span></div><div class="sikeys" id="sipads">${pads}</div><div class="btnrow" style="gap:10px"><button class="btn" data-sistart>Comença</button><button class="btn ghost2" data-sireplay>Torna a escoltar</button></div><div class="mmsg" id="simsg"></div></article>`;
 }
+function audioUnlock(){
+  try{if(navigator.audioSession)navigator.audioSession.type='playback';}catch(e){}
+  try{const a=new Audio('data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQAAAAA=');const p=a.play();if(p&&p.catch)p.catch(()=>{});}catch(e){}
+}
 function siTone(i,ms,type){
   try{if(!SI.ctx)SI.ctx=new (window.AudioContext||window.webkitAudioContext)();
     const t=SI.ctx.currentTime,o=SI.ctx.createOscillator(),o2=SI.ctx.createOscillator(),g=SI.ctx.createGain();
     o.type=type||'triangle';o2.type='sine';const f=i<0?110:siFreq(i);o.frequency.value=f;o2.frequency.value=f*2;
-    g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.3,t+.015);g.gain.exponentialRampToValueAtTime(.0001,t+ms/1000);
+    g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.6,t+.015);g.gain.exponentialRampToValueAtTime(.0001,t+ms/1000);
+    if(SI.ctx.state==='suspended')SI.ctx.resume();
     o.connect(g);o2.connect(g);g.connect(SI.ctx.destination);o.start(t);o2.start(t);o.stop(t+ms/1000+.05);o2.stop(t+ms/1000+.05);}catch(e){}
 }
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
@@ -1464,7 +1486,7 @@ function gBurst(st){
     p.style.cssText=`--dx:${Math.cos(ang)*r}px;--dy:${Math.sin(ang)*r-60}px;background:${cols[k%6]};animation-duration:${1+Math.random()*.9}s;width:${6+Math.random()*6}px;height:${10+Math.random()*8}px`;bx.appendChild(p);}
 }
 function giftOpen(i){
-  const d=DAYS[dn(roomOrigin.n)],g=d.gifts[i];
+  const d=DAYS[dn(roomOrigin.n)],g=d.gifts[i];audioUnlock();
   try{if(!GCTX)GCTX=new (window.AudioContext||window.webkitAudioContext)();GCTX.resume&&GCTX.resume();}catch(e){}
   const st=document.createElement('div');st.className='gstage';
   st.innerHTML=`<div class="gglow"></div><div class="gbox"><div class="gshake">${giftSVG(i)}</div></div><div class="gburst"></div><article class="ticket gticket"><small>${esc(g.label||'VAL PER')}</small><div class="big">${esc(g.what)}</div>${g.note?`<div>${esc(g.note)}</div>`:''}${g.extra?`<div style="font-size:20px;margin-top:8px;opacity:.85">${esc(g.extra)}</div>`:''}</article><button class="btn gclose">Molt bé!</button>`;
@@ -1594,11 +1616,11 @@ cardwrap.addEventListener('click',e=>{
   if(t.closest('[data-use]')){$('ticket').classList.toggle('used');return;}
   if(t.closest('[data-ans]')){$('answer').classList.add('on');return;}
   if(t.closest('[data-hstart]')&&HR){heartsStart();return;}
-  const hh=t.closest('[data-heart]');if(hh&&HR&&HR.run){hh.remove();HR.score++;const d=DAYS[dn(roomOrigin.n)];$('hsc').textContent=HR.score+'/'+d.goal;if(HR.score>=d.goal)heartsEnd(true);return;}
+  const hh=t.closest('[data-heart]');if(hh&&HR&&HR.run){const d=DAYS[dn(roomOrigin.n)];hh.remove();if(+hh.dataset.hc===HR.target)HR.score++;else{HR.score=Math.max(0,HR.score-2);const ar=$('harena');ar.classList.remove('bad');void ar.offsetWidth;ar.classList.add('bad');}$('hsc').textContent=HR.score+'/'+d.goal;if(HR.score>=d.goal)heartsEnd(true);return;}
   const mzb=t.closest('[data-mz]');if(mzb){const k=mzb.dataset.mz;mzMove(k==='u'?-1:k==='d'?1:0,k==='l'?-1:k==='r'?1:0);return;}
   const ckb=t.closest('[data-ck]');if(ckb&&CK){ckTap(ckb);return;}
   const orb=t.closest('[data-or]');if(orb&&OR){orTap(orb);return;}
-  if(t.closest('[data-sistart]')&&SI){try{if(!SI.ctx)SI.ctx=new (window.AudioContext||window.webkitAudioContext)();SI.ctx.resume&&SI.ctx.resume();}catch(e){}SI.id++;const d=DAYS[dn(roomOrigin.n)];SI.seq=[];$('simsg').textContent='';for(let k=0;k<(d.start||3)-1;k++)SI.seq.push(Math.floor(Math.random()*12));siNext();return;}
+  if(t.closest('[data-sistart]')&&SI){audioUnlock();try{if(!SI.ctx)SI.ctx=new (window.AudioContext||window.webkitAudioContext)();SI.ctx.resume&&SI.ctx.resume();}catch(e){}SI.id++;const d=DAYS[dn(roomOrigin.n)];SI.seq=[];$('simsg').textContent='';for(let k=0;k<(d.start||3)-1;k++)SI.seq.push(Math.floor(Math.random()*12));siNext();return;}
   if(t.closest('[data-sireplay]')&&SI&&!SI.busy&&SI.seq.length){SI.pos=0;SI.id++;siPlay();return;}
   const sip=t.closest('[data-sip]');if(sip&&SI){siTap(+sip.dataset.sip);return;}
   const hkb=t.closest('[data-hk]');if(hkb&&HG){hkTap(hkb.dataset.hk);return;}
