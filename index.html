@@ -187,6 +187,9 @@ canvas#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-
 
 .hhud{display:flex;justify-content:space-between;font-size:26px;font-weight:700;color:#8a2f25;margin:4px 0}
 .harena{position:relative;height:300px;border:2.5px solid var(--ink);border-radius:8px;background:#fbf0d8;overflow:hidden;display:grid;place-items:center}
+.hlose{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;padding:14px;margin:auto}
+.hlose b{font-size:26px;color:#a8322a;line-height:1.1}
+.hlose span{font-size:19px}
 .hban{font-size:26px;text-align:center;margin:2px 0 6px;min-height:30px}
 .hban.pop{animation:hpop .5s}
 @keyframes hpop{0%{transform:scale(1.5)}100%{transform:scale(1)}}
@@ -1295,8 +1298,8 @@ function heartsHTML(d){HR={score:0,left:24,run:false,target:0,sp:null,tk:null};r
 function heartsBanner(){const b=$('hban');if(!b)return;const c=HCOL[HR.target];b.innerHTML=`Només els cors <b style="color:${c[1]};-webkit-text-stroke:.7px #3a2420">${c[0]}</b>`;b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');}
 function heartsEnd(win){
   const d=DAYS[dn(roomOrigin.n)];clearTimeout(HR.sp);clearInterval(HR.tk);HR.run=false;
-  const ar=$('harena');if(!ar)return;ar.innerHTML='<button class="btn" data-hstart>Torna-ho a provar</button>';
-  $('hmsg').textContent=win?d.done:('Has fet '+HR.score+' punts. Gairebé! Torna-ho a provar.');
+  const ar=$('harena');if(!ar)return;ar.innerHTML=win?'<button class="btn" data-hstart>Torna-ho a provar</button>':'<div class="hlose"><b>Ooh nooo! No ho has aconseguit</b><span>No passa res, t\'estimo igual ♥<br>Però pots tornar-ho a provar</span><button class="btn" data-hstart>Torna-ho a provar</button></div>';
+  $('hmsg').textContent=win?d.done:'';
 }
 function heartsStart(){
   const d=DAYS[dn(roomOrigin.n)],ar=$('harena');ar.innerHTML='';$('hmsg').textContent='';
