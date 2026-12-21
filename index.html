@@ -676,7 +676,12 @@ const ROOMS=[
 /* 28 llums i regals */ OLD(5)
 ];
 const ROOMDAY={11:12,12:11,18:19,19:20,20:18};   // dia de contingut -> dia de la sala que s'hi mostra
+const LIBIMG='media/biblioteca.webp';try{const _i=new Image();_i.src=LIBIMG;}catch(e){}
+function libraryScene(){
+  return `<rect width="100" height="141" fill="#5a2a14"/><image href="${LIBIMG}" x="0" y="0" width="100" height="141" preserveAspectRatio="xMidYMid slice"/><rect width="100" height="141" fill="#2a120a" opacity=".5"/><image href="${LIBIMG}" x="0" y="0" width="100" height="141" preserveAspectRatio="xMidYMid meet"/>`;
+}
 function sceneSVG(n){
+  if(n===1)return libraryScene();
   if(n===29)return partyScene();
   const day=n+2,rd=ROOMDAY[day]||day;
   return (ROOMS[rd-3]||ROOMS[0])();
