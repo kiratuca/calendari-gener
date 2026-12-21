@@ -676,12 +676,13 @@ const ROOMS=[
 /* 28 llums i regals */ OLD(5)
 ];
 const ROOMDAY={11:12,12:11,18:19,19:20,20:18};   // dia de contingut -> dia de la sala que s'hi mostra
-const LIBIMG='media/biblioteca.webp';try{const _i=new Image();_i.src=LIBIMG;}catch(e){}
-function libraryScene(){
-  return `<rect width="100" height="141" fill="#5a2a14"/><image href="${LIBIMG}" x="0" y="0" width="100" height="141" preserveAspectRatio="xMidYMid slice"/><rect width="100" height="141" fill="#2a120a" opacity=".5"/><image href="${LIBIMG}" x="0" y="0" width="100" height="141" preserveAspectRatio="xMidYMid meet"/>`;
+const roomImg=(day,thumb)=>'media/'+(thumb?'t-':'room-')+String(day).padStart(2,'0')+'.webp';
+function imgScene(day,thumb){
+  const u=roomImg(day,thumb);
+  return `<rect width="100" height="141" fill="#5a2a14"/><image href="${u}" x="0" y="0" width="100" height="141" preserveAspectRatio="xMidYMid slice"/><rect width="100" height="141" fill="#2a120a" opacity=".5"/><image href="${u}" x="0" y="0" width="100" height="141" preserveAspectRatio="xMidYMid meet"/>`;
 }
-function sceneSVG(n){
-  if(n===1)return libraryScene();
+function sceneSVG(n,thumb){return imgScene(n+2,thumb);}
+function sceneSVGold(n){
   if(n===29)return partyScene();
   const day=n+2,rd=ROOMDAY[day]||day;
   return (ROOMS[rd-3]||ROOMS[0])();
@@ -901,7 +902,7 @@ function windowMarkup(n,cx,cy){
   <g filter="url(#rough${n%3})">${unitFrame(n,cx,cy)}</g>
   <svg class="glass" x="-29" y="-41" width="58" height="82" viewBox="0 0 100 141" preserveAspectRatio="xMidYMid slice">
     <rect width="100" height="141" fill="#1d1530"/><path d="M-10 60L60 -10M20 150L120 40" stroke="#fff" stroke-opacity=".05" stroke-width="14"/>
-    <g class="scene">${sceneSVG(n)}</g>
+    <g class="scene">${sceneSVG(n,true)}</g>
   </svg>
   <path d="M0 -41V41M-29 -6H29" stroke="${STONE}" stroke-width="3" opacity=".9"/>
   <g class="sh l"><rect class="fill" x="-29" y="-41" width="29" height="82" rx="2"/>${slats(-27,-2)}</g>
@@ -920,7 +921,7 @@ function doorMarkup(){
   <g filter="url(#rough0)"><path d="M-48 0V-80Q-48 -122 0 -122Q48 -122 48 -80V0Z" fill="${STONE}" stroke="${LINE}" stroke-width="2.6"/><rect x="-58" y="0" width="116" height="10" rx="2" fill="#cdb893" stroke="${LINE}" stroke-width="2.4"/></g>
   <clipPath id="doorClip"><path d="${arch}"/></clipPath>
   <g clip-path="url(#doorClip)">
-    <svg class="glass" x="-40" y="-114" width="80" height="114" viewBox="0 0 100 141" preserveAspectRatio="xMidYMid slice"><rect width="100" height="141" fill="#1d1530"/><g class="scene">${sceneSVG(29)}</g></svg>
+    <svg class="glass" x="-40" y="-114" width="80" height="114" viewBox="0 0 100 141" preserveAspectRatio="xMidYMid slice"><rect width="100" height="141" fill="#1d1530"/><g class="scene">${sceneSVG(29,true)}</g></svg>
     <g class="sh l"><rect class="fill" x="-40" y="-114" width="40" height="114"/><path d="M-32 -100H-8V-60H-32ZM-32 -50H-8V-8H-32Z" fill="none" stroke="rgba(20,10,10,.35)" stroke-width="2"/><circle cx="-6" cy="-54" r="2.6" fill="#e8c36a"/></g>
     <g class="sh r"><rect class="fill" x="0" y="-114" width="40" height="114"/><path d="M8 -100H32V-60H8ZM8 -50H32V-8H8Z" fill="none" stroke="rgba(20,10,10,.35)" stroke-width="2"/><circle cx="6" cy="-54" r="2.6" fill="#e8c36a"/></g>
     <rect class="leak" x="-1.4" y="-114" width="2.8" height="114" fill="#ffd27a"/>
