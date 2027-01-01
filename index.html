@@ -321,19 +321,19 @@ const CONFIG={
 const DAYS={   // clau = número del dia de gener (3 a 31)
   3:{type:'text',title:"Com funciona",paras:["Cada dia, a partir d'avui, s'obrirà una finestra nova de la casa.","A dins hi trobaràs sorpresetes, vull que m'enviïs una captura de cada dia quan l'obris per saber que realment ho estàs fent hehe. T'estiiimoo!!"]},
   4:{type:'photo',caption:"T'estimo",src:'media/p/dia-04.gif',ar:'3/4'},
-  5:{type:'audio',title:"També et puc enviar notetes de veu",caption:"Per si ja t'havies oblidat de la meva veu.",dur:"0:00",src:null},
-  6:{type:'text',title:"Una sorpresa",paras:["Avui és dia de Reis, així que tinc una sorpreseta per tu, perquè vegis que fins i tot a la distància estic pensant en tu.","Mira al segon calaix de la calaixera, al costat del meu estudi, a sota de la planxa."]},
-  7:{type:'photo',caption:"Avui ja no hi ha polvorons però espero que pensis que lo de la foto és més bo que els polvorons d'ahir",src:'media/p/ph-07.webp',ar:'3/4'},
+  5:{type:'audio',title:"També et puc enviar notetes de veu",caption:"Per si ja t'havies oblidat de la meva veu.",dur:"0:23",src:'media/a/dia-05.m4a'},
+  6:{type:'text',title:"Una sorpresa",paras:["Avui és dia de Reis, així que tinc una sorpreseta per tu, perquè vegis que fins i tot a la distància estic pensant en tu.","Mira al segon calaix de la calaixera, al costat del meu estudi, a sota de la planxa.","(Ja sé que no són els teus preferits, però no vaig tenir temps d'aconseguir-los, i a més no comptava que just abans de marxar t'agafaries 10 kg de polvorons.)"]},
+  7:{type:'photo',caption:"Avui ja no hi ha polvorons però espero que pensis que nosaltres estem més bons que els polvorons d'ahir",src:'media/p/ph-07.webp',ar:'3/4'},
   8:{type:'text',title:"Una noteta amagada",paras:["Com que ja tenim la casa plena de notetes d'altres viatges, tenia la sensació que no identificaries les noves, així que les he hagut de posar en llocs més amagats.","Avui mira al fons del calaix dels coberts, darrere de les culleretes del iogurt."]},
   9:{type:'hearts',title:"Atrapa els cors",intro:"Toca només els cors del color que et demanem (canvia durant el joc). Si toques un altre color, perds 2 punts. N'has d'atrapar 15 en 24 segons.",goal:15,done:"Ueee, ho has aconseguiit! Doncs tots aquests cors són petonets que t'envio"},
   10:{type:'photo',caption:"Jo i l'Uli preparant aquest calendari",src:'media/p/ph-10.webp',ar:'3/4'},
-  11:{type:'cross',title:"Mots encreuats",intro:"Escriu cada resposta. Les caselles grogues formen una paraula.",rows:[{q:"L'Uli és un...",a:'GAT',k:0},{q:"El que et vull donar quan torni",a:'PETO',k:1},{q:"Quan s'encenen les finestres de la casa",a:'NIT',k:0},{q:"El que et dic cada dia: T'...",a:'ESTIMO',k:0},{q:"Una flor amb punxes",a:'ROSA',k:0}],key:'GENER',done:"(aquí anirà el teu missatge)"},
-  12:{type:'audio',title:"Nota de veu",caption:"(aquí anirà el text de la nota)",dur:"0:00",src:null},
+  11:{type:'text',title:"Una sorpreseta!",paras:["La tens a dins de la caixa que serveix d'alçador pel menjar de l'Uli."]},
+  12:{type:'audio',title:"Una altra nota de veu",caption:"",dur:"0:27",src:'media/a/dia-12.m4a'},
   13:{type:'diff',title:"Cerca les diferències",intro:"Hi ha 7 coses diferents entre les dues fotos. Fes zoom amb dos dits (o amb els botons) i toca-les.",done:"Les has trobat totes! Molt bé! T'estimo infiniiit",a:'media/p/df-a.webp',b:'media/p/df-b.webp',ar:0.6667,diffs:[[11.5,16.5,4.5],[54.1,27.8,4.5],[89.9,39.8,4.5],[26.9,49.8,4.5],[73.6,76.4,4.5],[49.8,95.5,4.5],[40.4,98.6,4.5]]},
   14:{type:'memory',title:"Troba les parelles",intro:"Gira les cartes de dues en dues.",done:"Aconseguit! Molt bé! Fins demà :)"},
   15:{type:'photo',caption:"L'Uli i jo, pensant en tu",src:'media/p/ph-15.webp',ar:'3/4'},
   16:{type:'hangman',title:"El penjat",intro:"Endevina la frase i sabràs on és la noteta.",phrase:"DINS LA CAIXA DE MOCADORS",done:"Aquí és! Corre a buscar-la."},
-  17:{type:'maze',title:"El laberint",intro:"Porta la cara del Sergi fins a la cara de la Laura. Arrossega-la amb el dit o usa les fletxes.",done:"Has arribat al cor! Yaay! T'has guanyat un sobre de cromos, el tens a dins del piano hehe"},
+  17:{type:'maze',title:"El laberint",intro:"Porta la cara del Sergi fins a la cara de la Laura. Arrossega-la amb el dit o usa les fletxes.",done:"Ho has aconseguit! Yaay! T'has guanyat un sobre de cromos, el tens a dins del piano hehe"},
   18:{type:'wordsearch',title:"Sopa de lletres",intro:"Toca la primera lletra i després l'última de cada paraula.",done:"Molt bé, repte complert! Aquest era fàcil, t'estimo igual, però aquí no hi ha premi extra"},
   19:{type:'photo',caption:"(aquí anirà el peu de la foto)",src:null},
   20:{type:'quiz'},
@@ -1180,17 +1180,17 @@ function memTap(el){
     }
   }
 }
-const WS_WORDS=['TESTIMO','XOCOLATA','POLVORONS','ULI','ARGENTINA','PETO','SUSHI','PIANO','CROMOS','SEPIA'];
+const WS_WORDS=['TESTIMO','XOCOLATA','POLVORONS','ULI','ARGENTINA','PETO','SUSHI','PIANO','CROMOS','PASTA'];
 let WS=null;
 function wsBuild(){
-  const N=10,dirs=[[1,0],[0,1],[1,1],[-1,1]];
+  const N=10,diag=[[1,1],[-1,1],[1,-1],[-1,-1]],strt=[[1,0],[0,1],[-1,0],[0,-1]];
   for(let seed=7;seed<400;seed++){
     let a=seed*2654435761>>>0;const rnd=()=>{a+=0x6D2B79F5;let t=a;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296;};
     const g=Array.from({length:N},()=>Array(N).fill(''));let ok=true;const pos={};
     for(const w of [...WS_WORDS].sort((x,y)=>y.length-x.length)){
       let placed=false;
       for(let t=0;t<300&&!placed;t++){
-        const d=dirs[Math.floor(rnd()*dirs.length)],r0=Math.floor(rnd()*N),c0=Math.floor(rnd()*N);
+        const dl=rnd()<.7?diag:strt,d=dl[Math.floor(rnd()*dl.length)],r0=Math.floor(rnd()*N),c0=Math.floor(rnd()*N);
         const r1=r0+d[1]*(w.length-1),c1=c0+d[0]*(w.length-1);
         if(r1<0||r1>=N||c1<0||c1>=N)continue;
         let fit=true;for(let i=0;i<w.length;i++){const v=g[r0+d[1]*i][c0+d[0]*i];if(v&&v!==w[i]){fit=false;break;}}
@@ -1201,6 +1201,7 @@ function wsBuild(){
       if(!placed){ok=false;break;}
     }
     if(!ok)continue;
+    if(Object.values(pos).filter(p=>p[0]!==p[2]&&p[1]!==p[3]).length<6)continue;
     const alpha='ABCDEFGHIJLMNOPRSTUVX';
     for(let r=0;r<N;r++)for(let c=0;c<N;c++)if(!g[r][c])g[r][c]=alpha[Math.floor(rnd()*alpha.length)];
     return {g,N};
