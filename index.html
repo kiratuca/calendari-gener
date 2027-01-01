@@ -175,7 +175,15 @@ canvas#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-
 
 .dfimg{position:relative;width:100%;aspect-ratio:1/1;border:2.5px solid var(--ink);border-radius:8px;overflow:hidden;background:#d9c4a1;margin:8px 0;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .dfimg svg,.dfimg img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}
-.dfm{position:absolute;border:3px solid #d9483a;border-radius:50%;transform:translate(-50%,-50%);pointer-events:none;box-shadow:0 0 0 2px rgba(255,255,255,.6)}
+.dfz{position:relative;width:100%;border:2.5px solid var(--ink);border-radius:8px;overflow:hidden;background:#000;margin:8px 0;touch-action:none;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+.dfc{position:absolute;left:0;top:0;width:100%;height:100%;transform-origin:0 0}
+.dfc img{display:block;width:100%;height:100%;pointer-events:none}
+.dfbar{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.dfbtns{display:flex;gap:6px}
+.dfbtns .btn{padding:4px 12px;min-width:40px;font-size:22px}
+.dfm.hint{border-style:dashed;border-color:#ffd27a;animation:dfhint .6s ease-in-out infinite alternate}
+@keyframes dfhint{from{opacity:.4}to{opacity:1}}
+.dfm{position:absolute;border:2px solid #d9483a;border-radius:50%;transform:translate(-50%,-50%);pointer-events:none;box-shadow:0 0 0 2px rgba(255,255,255,.6)}
 .dfx{position:absolute;color:#d9483a;font-size:30px;font-weight:700;transform:translate(-50%,-50%);pointer-events:none;animation:dfx .6s forwards}
 @keyframes dfx{to{opacity:0;transform:translate(-50%,-90%)}}
 .giftrow{display:flex;justify-content:center;gap:22px;margin:14px 0 4px}
@@ -217,6 +225,7 @@ canvas#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-
 .ordc{position:relative;background:#fbf0d8;border:2.5px solid var(--ink);border-radius:10px;padding:8px;font-family:var(--hand);color:var(--ink);cursor:pointer;text-align:center}
 .ordc .pic{aspect-ratio:1/1;background:#e9d9b6;display:grid;place-items:center;overflow:hidden;border-radius:6px}
 .ordc .pic svg{width:70%;height:70%}.ordc .pic img{width:100%;height:100%;object-fit:cover}
+.ordc .cp:empty{display:none}
 .ordc .cp{font-size:20px;font-weight:700;line-height:1;margin-top:6px}
 .ordc .bd{position:absolute;top:-10px;left:-8px;width:34px;height:34px;border-radius:50%;background:#8a2f25;color:#fff3d6;display:none;place-items:center;font-size:22px;font-weight:700;border:2px solid var(--ink)}
 .ordc.ok{background:#d8ecc8}.ordc.ok .bd{display:grid}
@@ -311,27 +320,27 @@ const CONFIG={
 /* ============ CONTINGUT D'EXEMPLE ============ */
 const DAYS={   // clau = número del dia de gener (3 a 31)
   3:{type:'text',title:"Com funciona",paras:["Cada dia, a partir d'avui, s'obrirà una finestra nova de la casa.","A dins hi trobaràs sorpresetes, vull que m'enviïs una captura de cada dia quan l'obris per saber que realment ho estàs fent hehe. T'estiiimoo!!"]},
-  4:{type:'photo',caption:"T'estimo",src:null},
+  4:{type:'photo',caption:"T'estimo",src:'media/p/dia-04.gif',ar:'3/4'},
   5:{type:'audio',title:"També et puc enviar notetes de veu",caption:"Per si ja t'havies oblidat de la meva veu.",dur:"0:00",src:null},
   6:{type:'text',title:"Una sorpresa",paras:["Avui és dia de Reis, així que tinc una sorpreseta per tu, perquè vegis que fins i tot a la distància estic pensant en tu.","Mira al segon calaix de la calaixera, al costat del meu estudi, a sota de la planxa."]},
-  7:{type:'photo',caption:"Avui ja no hi ha polvorons però espero que pensis que lo de la foto és més bo que els polvorons d'ahir",src:null},
+  7:{type:'photo',caption:"Avui ja no hi ha polvorons però espero que pensis que lo de la foto és més bo que els polvorons d'ahir",src:'media/p/ph-07.webp',ar:'3/4'},
   8:{type:'text',title:"Una noteta amagada",paras:["Com que ja tenim la casa plena de notetes d'altres viatges, tenia la sensació que no identificaries les noves, així que les he hagut de posar en llocs més amagats.","Avui mira al fons del calaix dels coberts, darrere de les culleretes del iogurt."]},
   9:{type:'hearts',title:"Atrapa els cors",intro:"Toca només els cors del color que et demanem (canvia durant el joc). Si toques un altre color, perds 2 punts. N'has d'atrapar 15 en 24 segons.",goal:15,done:"Ueee, ho has aconseguiit! Doncs tots aquests cors són petonets que t'envio"},
-  10:{type:'photo',caption:"(aquí anirà el peu de la foto)",src:null},
+  10:{type:'photo',caption:"Jo i l'Uli preparant aquest calendari",src:'media/p/ph-10.webp',ar:'3/4'},
   11:{type:'cross',title:"Mots encreuats",intro:"Escriu cada resposta. Les caselles grogues formen una paraula.",rows:[{q:"L'Uli és un...",a:'GAT',k:0},{q:"El que et vull donar quan torni",a:'PETO',k:1},{q:"Quan s'encenen les finestres de la casa",a:'NIT',k:0},{q:"El que et dic cada dia: T'...",a:'ESTIMO',k:0},{q:"Una flor amb punxes",a:'ROSA',k:0}],key:'GENER',done:"(aquí anirà el teu missatge)"},
   12:{type:'audio',title:"Nota de veu",caption:"(aquí anirà el text de la nota)",dur:"0:00",src:null},
-  13:{type:'diff',title:"Cerca les diferències",intro:"Hi ha 5 coses diferents entre les dues imatges. Toca-les.",done:"Les has trobat totes! (aquí anirà el teu missatge)",a:null,b:null,diffs:[[70,15,10],[48,64,8],[85,47,10],[19,77,8],[28,84,7]]},
-  14:{type:'memory',title:"Troba les parelles",intro:"Gira les cartes de dues en dues.",done:"Les has trobat totes! (aquí anirà el teu missatge)"},
-  15:{type:'photo',caption:"L'Uli i jo, pensant en tu",src:null},
-  16:{type:'hangman',title:"El penjat",intro:"Endevina la frase i sabràs on és la noteta.",phrase:"SOTA EL COIXI DEL SOFA",done:"Aquí és! Corre a buscar-la."},
-  17:{type:'maze',title:"El laberint",intro:"Arrossega el punt blau fins al cor, amb el dit o amb les fletxes.",done:"Has arribat! (aquí anirà el teu missatge)"},
-  18:{type:'wordsearch',title:"Sopa de lletres",intro:"Toca la primera lletra i després l'última de cada paraula.",done:"Les has trobat totes! (aquí anirà el teu missatge)"},
+  13:{type:'diff',title:"Cerca les diferències",intro:"Hi ha 7 coses diferents entre les dues fotos. Fes zoom amb dos dits (o amb els botons) i toca-les.",done:"Les has trobat totes! Molt bé! T'estimo infiniiit",a:'media/p/df-a.webp',b:'media/p/df-b.webp',ar:0.6667,diffs:[[11.5,16.5,4.5],[54.1,27.8,4.5],[89.9,39.8,4.5],[26.9,49.8,4.5],[73.6,76.4,4.5],[49.8,95.5,4.5],[40.4,98.6,4.5]]},
+  14:{type:'memory',title:"Troba les parelles",intro:"Gira les cartes de dues en dues.",done:"Aconseguit! Molt bé! Fins demà :)"},
+  15:{type:'photo',caption:"L'Uli i jo, pensant en tu",src:'media/p/ph-15.webp',ar:'3/4'},
+  16:{type:'hangman',title:"El penjat",intro:"Endevina la frase i sabràs on és la noteta.",phrase:"DINS LA CAIXA DE MOCADORS",done:"Aquí és! Corre a buscar-la."},
+  17:{type:'maze',title:"El laberint",intro:"Porta la cara del Sergi fins a la cara de la Laura. Arrossega-la amb el dit o usa les fletxes.",done:"Has arribat al cor! Yaay! T'has guanyat un sobre de cromos, el tens a dins del piano hehe"},
+  18:{type:'wordsearch',title:"Sopa de lletres",intro:"Toca la primera lletra i després l'última de cada paraula.",done:"Molt bé, repte complert! Aquest era fàcil, t'estimo igual, però aquí no hi ha premi extra"},
   19:{type:'photo',caption:"(aquí anirà el peu de la foto)",src:null},
   20:{type:'quiz'},
   21:{type:'audio',title:"Nota de veu",caption:"(aquí anirà el text de la nota)",dur:"0:00",src:null},
   22:{type:'text',title:"En 5 dies",paras:["Ja només queden 5 dies perquè ens veiem.","Aguanta, que ja vinc!"]},
-  23:{type:'order',title:"Ordena la història",intro:"Toca els moments en l'ordre en què van passar.",items:[{cap:"El primer dia",src:null},{cap:"Un viatge junts",src:null},{cap:"Un moment especial",src:null},{cap:"Avui",src:null}],done:"Exacte! (aquí anirà el teu missatge)"},
-  24:{type:'simon',title:"Repeteix la melodia",intro:"Només amb l'oïda: escolta la melodia i repeteix-la a les tecles. Cada ronda s'hi afegeix una nota.",start:3,rounds:8,done:"Perfecte! (aquí anirà el teu missatge)"},
+  23:{type:'order',title:"Ordena la història",intro:"Toca les fotos en l'ordre en què van passar, de la més antiga a la més recent.",items:[{cap:"",src:'media/p/hist-1.webp'},{cap:"",src:'media/p/hist-2.webp'},{cap:"",src:'media/p/hist-3.webp'},{cap:"",src:'media/p/hist-4.webp'},{cap:"",src:'media/p/hist-5.webp'},{cap:"",src:'media/p/hist-6.webp'}],done:"Bueno bueno, molt bé! Però vull veure captura de quants intents has necessitat, espero que 0! Com a premi t'has guanyat 2 paquets de cromos, els trobaràs a dins de la caixa del meu assecador de cabell (que és sota el moble del bany)"},
+  24:{type:'simon',title:"Repeteix la melodia",intro:"Només amb l'oïda: escolta la melodia i repeteix-la a les tecles. Cada ronda s'hi afegeix una nota.",start:3,rounds:8,done:"Uff, quina passada! Això jo no en seria capaç, ets el millor!"},
   25:{type:'draw',title:"Dibuixa'm alguna cosa",intro:"El que vulguis: un gat, una casa, a mi, a tu. I m'ho envies."},
   26:{type:'text',title:"Demà!",paras:["Demà ja ens veiem per fi."]},
   27:{type:'coupon',what:"Una abraçada",note:"Perquè avui ja em tens amb tu"},
@@ -1146,7 +1155,7 @@ const MEMART={
  cup:'<svg viewBox="0 0 40 40"><path d="M8 14H30V24A9 9 0 0 1 21 33H17A9 9 0 0 1 8 24Z" fill="#8ac6a0" stroke="#3a2420" stroke-width="1.6" stroke-linejoin="round"/><path d="M30 17H33A4 4 0 0 1 33 25H29" fill="none" stroke="#3a2420" stroke-width="1.8"/><path d="M14 6Q12 9 14 11M20 5Q18 8 20 10" stroke="#3a2420" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg>',
  cat:'<svg viewBox="0 0 40 40"><path d="M7 34V15L12 7L18 13H22L28 7L33 15V34Z" fill="#b9a0c8" stroke="#3a2420" stroke-width="1.6" stroke-linejoin="round"/><circle cx="15" cy="21" r="1.8" fill="#3a2420"/><circle cx="25" cy="21" r="1.8" fill="#3a2420"/><path d="M18 26Q20 28 22 26" stroke="#3a2420" stroke-width="1.4" fill="none"/></svg>'
 };
-const MEMPAIRS=[{k:'cat',src:null},{k:'heart',src:null},{k:'house',src:null},{k:'sun',src:null},{k:'star',src:null},{k:'moon',src:null},{k:'flower',src:null},{k:'cup',src:null}];
+const MEMPAIRS=[1,2,3,4,5,6,7,8].map(i=>({k:'heart',src:'media/p/mem-'+i+'.webp'}));
 let MS=null;
 function memStart(){
   const ids=[];MEMPAIRS.forEach((p,i)=>{ids.push(i,i);});
@@ -1171,7 +1180,7 @@ function memTap(el){
     }
   }
 }
-const WS_WORDS=['XOCOLATA','POLVORONS','ABRACADA','MIMITOS','GENER','ULI','PETO'];
+const WS_WORDS=['TESTIMO','XOCOLATA','POLVORONS','ULI','ARGENTINA','PETO','SUSHI','PIANO','CROMOS','SEPIA'];
 let WS=null;
 function wsBuild(){
   const N=10,dirs=[[1,0],[0,1],[1,1],[-1,1]];
@@ -1205,7 +1214,7 @@ function wsRender(d){
     const k=r*N+c;let cls='wsc';if(WS.found.has(k))cls+=' fd';if(WS.sel&&WS.sel[0]===r&&WS.sel[1]===c)cls+=' sel';
     cells+=`<button class="${cls}" data-ws="${k}">${g[r][c]}</button>`;
   }
-  const words=WS_WORDS.map(w=>`<span class="${WS.words.has(w)?'ok':''}">${w}</span>`).join('');
+  const words=WS_WORDS.map(w=>`<span class="${WS.words.has(w)?'ok':''}">${w==='TESTIMO'?"T'ESTIMO":w}</span>`).join('');
   const done=WS.words.size===WS_WORDS.length;
   return `<h2>${esc(d.title)}</h2><p class="sub">${esc(d.intro)}</p><div class="wsgrid" id="wsgrid">${cells}</div><div class="wswords">${words}</div>${done?`<div class="mmsg">${esc(d.done)}</div>`:''}`;
 }
@@ -1242,6 +1251,7 @@ function postCard(){
     au.addEventListener('ended',()=>{pl.classList.remove('playing');if(bar)bar.style.width='0%';});}
   if(document.querySelector('.cwc'))cwSetup();
   if(document.getElementById('mzsvg'))mzSetup();
+  if(cardin.querySelector('.dfz'))dfSetup();
   const cv=document.getElementById('drawcv');if(!cv)return;
   const dpr=Math.min(devicePixelRatio||1,3),w=cv.clientWidth||300;
   cv.width=w*dpr;cv.height=w*dpr;
@@ -1278,19 +1288,52 @@ function dfScene(v){
 }
 let DF=null;
 function dfHTML(d){
-  DF={found:new Set()};
-  const img=(src,v)=>src?`<img src="${esc(src)}" alt="">`:dfScene(v);
-  return `<article class="paper lined game"><span class="tape"></span><h2>${esc(d.title)}</h2><p class="sub">${esc(d.intro)}</p><div class="dfcount" id="dfcount">0/${d.diffs.length}</div><div class="dfimg" data-df>${img(d.a,true)}</div><div class="dfimg" data-df>${img(d.b,false)}</div><div class="mmsg" id="dfmsg"></div></article>`;
+  DF={found:new Set(),s:1,tx:0,ty:0,ar:d.ar||.667};
+  const pane=src=>`<div class="dfz" data-df style="aspect-ratio:${1/DF.ar}"><div class="dfc"><img src="${esc(src)}" alt="" draggable="false"></div></div>`;
+  return `<article class="paper lined game"><span class="tape"></span><h2>${esc(d.title)}</h2><p class="sub">${esc(d.intro)}</p><div class="dfbar"><div class="dfcount" id="dfcount">0/${d.diffs.length}</div><div class="dfbtns"><button class="btn ghost2" data-dfz="-" aria-label="allunyar">−</button><button class="btn ghost2" data-dfz="+" aria-label="apropar">+</button><button class="btn ghost2" data-dfhint>Pista</button></div></div>${pane(d.a)}${pane(d.b)}<div class="mmsg" id="dfmsg"></div></article>`;
+}
+function dfApply(){
+  const p=cardin.querySelector('.dfz');if(!p)return;const W=p.clientWidth,H=p.clientHeight;
+  DF.s=Math.max(1,Math.min(7,DF.s));DF.tx=Math.min(0,Math.max(W*(1-DF.s),DF.tx));DF.ty=Math.min(0,Math.max(H*(1-DF.s),DF.ty));
+  cardin.querySelectorAll('.dfc').forEach(c=>{c.style.transform=`translate(${DF.tx}px,${DF.ty}px) scale(${DF.s})`;});
+}
+function dfZoomAt(px,py,ns){ns=Math.max(1,Math.min(7,ns));const k=ns/DF.s;DF.tx=px-(px-DF.tx)*k;DF.ty=py-(py-DF.ty)*k;DF.s=ns;dfApply();}
+function dfSetup(){
+  cardin.querySelectorAll('.dfz').forEach(p=>{
+    const ptrs=new Map();let multi=false,moved=false,t0=0,lastTap=0,pd=0;
+    const dist=()=>{const v=[...ptrs.values()];return Math.hypot(v[0][0]-v[1][0],v[0][1]-v[1][1]);};
+    const rel=(x,y)=>{const r=p.getBoundingClientRect();return[x-r.left-p.clientLeft,y-r.top-p.clientTop];};
+    p.addEventListener('pointerdown',e=>{e.preventDefault();p.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,[e.clientX,e.clientY,e.clientX,e.clientY]);if(ptrs.size===1){multi=false;moved=false;t0=Date.now();}else{multi=true;pd=dist();}});
+    p.addEventListener('pointermove',e=>{
+      if(!ptrs.has(e.pointerId))return;e.preventDefault();const o=ptrs.get(e.pointerId);
+      if(ptrs.size===1){const dx=e.clientX-o[0],dy=e.clientY-o[1];if(Math.hypot(e.clientX-o[2],e.clientY-o[3])>8)moved=true;if(moved&&DF.s>1){DF.tx+=dx;DF.ty+=dy;dfApply();}o[0]=e.clientX;o[1]=e.clientY;}
+      else{o[0]=e.clientX;o[1]=e.clientY;const v=[...ptrs.values()];const mx=(v[0][0]+v[1][0])/2,my=(v[0][1]+v[1][1])/2,d=dist();if(pd>0){const [px,py]=rel(mx,my);dfZoomAt(px,py,DF.s*d/pd);}pd=d;moved=true;}
+    });
+    const end=e=>{
+      if(!ptrs.has(e.pointerId))return;const wasOne=ptrs.size===1;ptrs.delete(e.pointerId);
+      if(wasOne&&!multi&&!moved&&Date.now()-t0<450&&e.type==='pointerup'){
+        const now=Date.now();
+        if(now-lastTap<320){const [px,py]=rel(e.clientX,e.clientY);dfZoomAt(px,py,DF.s>1.5?1:3);lastTap=0;}
+        else{lastTap=now;dfTap(p,e);}
+      }
+    };
+    p.addEventListener('pointerup',end);p.addEventListener('pointercancel',end);
+  });
 }
 function dfTap(el,e){
-  const d=DAYS[dn(roomOrigin.n)],r=el.getBoundingClientRect();
-  const x=(e.clientX-r.left)/r.width*100,y=(e.clientY-r.top)/r.height*100;
-  const hit=d.diffs.findIndex((p,i)=>!DF.found.has(i)&&Math.hypot(p[0]-x,p[1]-y)<=p[2]);
-  if(hit<0){const m=document.createElement('div');m.className='dfx';m.textContent='×';m.style.left=x+'%';m.style.top=y+'%';el.appendChild(m);setTimeout(()=>m.remove(),650);return;}
+  const d=DAYS[dn(roomOrigin.n)],W=el.clientWidth,H=el.clientHeight,r=el.getBoundingClientRect();
+  const px=e.clientX-r.left-el.clientLeft,py=e.clientY-r.top-el.clientTop;
+  const x=(px-DF.tx)/DF.s/W*100,y=(py-DF.ty)/DF.s/H*100;
+  const hit=d.diffs.findIndex((p,i)=>!DF.found.has(i)&&Math.hypot(p[0]-x,(p[1]-y)*DF.ar)<=p[2]);
+  if(hit<0){const m=document.createElement('div');m.className='dfx';m.textContent='×';m.style.left=x+'%';m.style.top=y+'%';m.style.fontSize=(30/DF.s)+'px';el.querySelector('.dfc').appendChild(m);setTimeout(()=>m.remove(),650);return;}
   DF.found.add(hit);const p=d.diffs[hit];
-  cardin.querySelectorAll('[data-df]').forEach(w=>{const m=document.createElement('div');m.className='dfm';m.style.cssText=`left:${p[0]}%;top:${p[1]}%;width:${p[2]*2}%;height:${p[2]*2}%`;w.appendChild(m);});
+  cardin.querySelectorAll('.dfc').forEach(w=>{const m=document.createElement('div');m.className='dfm';m.style.cssText=`left:${p[0]}%;top:${p[1]}%;width:${p[2]*1.6}%;aspect-ratio:1`;w.appendChild(m);});
   $('dfcount').textContent=DF.found.size+'/'+d.diffs.length;
   if(DF.found.size===d.diffs.length)$('dfmsg').textContent=d.done;
+}
+function dfHint(){
+  const d=DAYS[dn(roomOrigin.n)],i=d.diffs.findIndex((p,k)=>!DF.found.has(k));if(i<0)return;const p=d.diffs[i];
+  cardin.querySelectorAll('.dfc').forEach(w=>{const m=document.createElement('div');m.className='dfm hint';m.style.cssText=`left:${p[0]}%;top:${p[1]}%;width:${p[2]*5}%;aspect-ratio:1`;w.appendChild(m);setTimeout(()=>m.remove(),2200);});
 }
 
 
@@ -1368,29 +1411,31 @@ function mzGen(N){
   return open;
 }
 function mzHTML(d){
-  const N=9;MZ={N,r:0,c:0,open:mzGen(N),won:false};let w='';
+  const N=13;MZ={N,r:0,c:0,open:mzGen(N),won:false};let w='';
   for(let r=0;r<N;r++)for(let c=0;c<N;c++){
     if(!MZ.open.has(r+','+c+'|'+r+','+(c+1)))w+=`M${c+1} ${r}V${r+1}`;
     if(!MZ.open.has(r+','+c+'|'+(r+1)+','+c))w+=`M${c} ${r+1}H${c+1}`;
   }
   w+=`M0 0H${N}M0 0V${N}`;
+  const face=(id,src)=>`<clipPath id="${id}"><circle cx=".5" cy=".5" r=".42"/></clipPath><image href="${src}" x=".08" y=".08" width=".84" height=".84" clip-path="url(#${id})" preserveAspectRatio="xMidYMid slice"/><circle cx=".5" cy=".5" r=".42" fill="none" stroke="#3a2420" stroke-width=".07"/>`;
   return `<article class="paper lined game"><span class="tape"></span><h2>${esc(d.title)}</h2><p class="sub">${esc(d.intro)}</p>
   <svg class="mzsvg" id="mzsvg" viewBox="-0.15 -0.15 ${N+.3} ${N+.3}"><path d="${w}" stroke="#3a2420" stroke-width=".11" stroke-linecap="round" fill="none"/>
-  <path transform="translate(${N-.9} ${N-.9}) scale(.021)" d="M20 34C6 24 6 12 13 10C17 9 19 12 20 14C21 12 23 9 27 10C34 12 34 24 20 34Z" fill="#e8806a" stroke="#3a2420" stroke-width="4"/>
-  <circle id="mzp" cx=".5" cy=".5" r=".28" fill="#2f5d8a" stroke="#3a2420" stroke-width=".07"/></svg>
+  <g transform="translate(${N-1} ${N-1})">${face('mzcl','media/p/face-laura.webp')}</g>
+  <g id="mzp" transform="translate(0 0)">${face('mzcs','media/p/face-sergi.webp')}</g></svg>
   <div class="dpad"><span></span><button data-mz="u">↑</button><span></span><button data-mz="l">←</button><button data-mz="d">↓</button><button data-mz="r">→</button></div><div class="mmsg" id="mzmsg"></div></article>`;
 }
 function mzMove(dr,dc){
-  if(!MZ||MZ.won)return;const r=MZ.r+dr,c=MZ.c+dc;
-  if(!MZ.open.has(MZ.r+','+MZ.c+'|'+r+','+c))return;
-  MZ.r=r;MZ.c=c;const p=$('mzp');p.setAttribute('cx',c+.5);p.setAttribute('cy',r+.5);
+  if(!MZ||MZ.won)return false;const r=MZ.r+dr,c=MZ.c+dc;
+  if(!MZ.open.has(MZ.r+','+MZ.c+'|'+r+','+c))return false;
+  MZ.r=r;MZ.c=c;$('mzp').setAttribute('transform',`translate(${c} ${r})`);
   if(r===MZ.N-1&&c===MZ.N-1){MZ.won=true;$('mzmsg').textContent=DAYS[dn(roomOrigin.n)].done;}
+  return true;
 }
 function mzSetup(){
   const svg=document.getElementById('mzsvg');if(!svg)return;let down=false;
   const cell=e=>{const b=svg.getBoundingClientRect(),N=MZ.N;const vx=-0.15+(e.clientX-b.left)/b.width*(N+.3),vy=-0.15+(e.clientY-b.top)/b.height*(N+.3);return[Math.floor(vy),Math.floor(vx)];};
   svg.addEventListener('pointerdown',e=>{e.preventDefault();down=true;svg.setPointerCapture(e.pointerId);});
-  svg.addEventListener('pointermove',e=>{if(!down)return;e.preventDefault();const [r,c]=cell(e);const dr=r-MZ.r,dc=c-MZ.c;if(Math.abs(dr)+Math.abs(dc)===1)mzMove(dr,dc);});
+  svg.addEventListener('pointermove',e=>{if(!down)return;e.preventDefault();const [r,c]=cell(e);for(let i=0;i<4;i++){const dr=r-MZ.r,dc=c-MZ.c;if(!dr&&!dc)break;let ok=false;if(Math.abs(dr)>=Math.abs(dc)){ok=mzMove(Math.sign(dr),0)||(dc&&mzMove(0,Math.sign(dc)));}else{ok=mzMove(0,Math.sign(dc))||(dr&&mzMove(Math.sign(dr),0));}if(!ok)break;}});
   const up=()=>{down=false;};svg.addEventListener('pointerup',up);svg.addEventListener('pointercancel',up);
 }
 /* pastis */
@@ -1417,7 +1462,7 @@ function ckTap(b){
 /* ordena la historia */
 let OR=null;
 function orHTML(d){
-  OR={next:0};const order=qShuffle(d.items.map((it,i)=>[it,i]));
+  OR={next:0,err:0};const order=qShuffle(d.items.map((it,i)=>[it,i]));
   const keys=['heart','sun','moon','house','star','flower','cup','cat'];
   const cards=order.map(([it,i])=>`<button class="ordc" data-or="${i}"><span class="bd">${i+1}</span><div class="pic">${it.src?`<img src="${esc(it.src)}" alt="">`:MEMART[keys[i%keys.length]]}</div><div class="cp">${esc(it.cap)}</div></button>`).join('');
   return `<article class="paper lined game"><span class="tape"></span><h2>${esc(d.title)}</h2><p class="sub">${esc(d.intro)}</p><div class="ordgrid">${cards}</div><div class="mmsg" id="ormsg"></div></article>`;
@@ -1425,8 +1470,8 @@ function orHTML(d){
 function orTap(b){
   const d=DAYS[dn(roomOrigin.n)],i=+b.dataset.or;
   if(b.classList.contains('ok'))return;
-  if(i!==OR.next){b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');return;}
-  b.classList.add('ok');OR.next++;if(OR.next>=d.items.length)$('ormsg').textContent=d.done;
+  if(i!==OR.next){OR.err++;b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');return;}
+  b.classList.add('ok');OR.next++;if(OR.next>=d.items.length)$('ormsg').textContent=d.done+' (Errors: '+OR.err+')';
 }
 /* simon (per a oida absoluta) */
 let SI=null;
@@ -1527,7 +1572,7 @@ function cardHTML(n){
     const bars=Array.from({length:30},(_,i)=>`<i style="height:${18+Math.abs(Math.sin(i*1.7)*34)+((i*7)%9)}px;animation-delay:${(i%8)*.09}s"></i>`).join('');
     body=`<article class="paper"><span class="tape"></span><h2>${esc(d.title)}</h2><p>${esc(d.caption)}</p>${d.src?`<audio id="aud" preload="metadata" src="${esc(d.src)}"></audio>`:''}<div class="player" id="player"><button class="play" data-play aria-label="Reprodueix o pausa"><svg viewBox="0 0 24 24"><path d="M7 4L20 12L7 20Z"/></svg></button><div class="wave">${bars}</div></div><div class="dur"><span class="bar"><i></i></span><span id="durtxt">${esc(d.dur||'')}</span></div></article>`;
   }else if(d.type==='photo'){
-    body=`<article class="polaroid"><span class="tape"></span><div class="pic">${d.src?`<img src="${esc(d.src)}" alt="">`:photoPlaceholder()}</div><p class="cap">${esc(d.caption)}</p></article>`;
+    body=`<article class="polaroid"><span class="tape"></span><div class="pic"${d.ar?` style="aspect-ratio:${d.ar}"`:''}>${d.src?`<img src="${esc(d.src)}" alt="">`:photoPlaceholder()}</div><p class="cap">${esc(d.caption)}</p></article>`;
   }else if(d.type==='coupon'){
     body=`<article class="ticket" id="ticket"><small>VAL PER</small><div class="big">${esc(d.what)}</div><div>${esc(d.note)}</div><div style="margin-top:12px"><button class="btn" data-use>Bescanviar</button></div><div class="used-stamp">BESCANVIAT</div></article>`;
   }else if(d.type==='hearts'){body=heartsHTML(d);
@@ -1635,7 +1680,8 @@ cardwrap.addEventListener('click',e=>{
   const hkb=t.closest('[data-hk]');if(hkb&&HG){hkTap(hkb.dataset.hk);return;}
   if(t.closest('[data-hkretry]')&&HG){HG={g:new Set(),wrong:0,max:8};$('hkbox').innerHTML=hkRender(DAYS[dn(roomOrigin.n)]);return;}
   const gf=t.closest('[data-gift]');if(gf){giftOpen(+gf.dataset.gift);return;}
-  const dfe=t.closest('[data-df]');if(dfe){dfTap(dfe,e);return;}
+  const dz=t.closest('[data-dfz]');if(dz){const p=cardin.querySelector('.dfz');dfZoomAt(p.clientWidth/2,p.clientHeight/2,DF.s*(dz.dataset.dfz==='+'?1.7:1/1.7));return;}
+  if(t.closest('[data-dfhint]')){dfHint();return;}
   const mc=t.closest('[data-mc]');if(mc){memTap(mc);return;}
   const wc=t.closest('[data-ws]');if(wc){wsTap(+wc.dataset.ws);return;}
   const pn=t.closest('[data-pen]');if(pn&&DR){DR.color=pn.dataset.pen;cardin.querySelectorAll('.pen').forEach(b=>b.classList.toggle('sel',b===pn));return;}
